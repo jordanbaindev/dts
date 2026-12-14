@@ -33,22 +33,22 @@ useHead(() => ({
 
 const doors = [
   {
-    door: 'For brands',
-    headline: 'Grow your brand.',
+    door: 'Brand',
+    headline: 'Grow your brand',
     body:
       'Monthly content retainers that keep your Instagram, TikTok and Facebook moving — reels, posts, stories, and graphics on a rhythm.',
     to: '/packages',
   },
   {
-    door: 'For couples',
-    headline: 'Capture your wedding.',
+    door: 'Wedding',
+    headline: 'Capture your wedding',
     body:
       'Video + photo bundles for the day that only happens once. Four tiers from solo-shoot to full cinematic.',
     to: '/weddings',
   },
   {
-    door: 'For artists',
-    headline: 'Shoot your music video.',
+    door: 'Artist',
+    headline: 'Shoot your music video',
     body:
       'Three production tiers — Underground, Standard Professional, Premium Cinematic — scoped around your release.',
     to: '/music-videos',

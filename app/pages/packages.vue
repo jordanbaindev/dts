@@ -17,6 +17,7 @@ definePageMeta({
       "Hi D.T.S Media, I'd like to start a monthly retainer — can you walk me through the tiers?",
     whatsappLabel: 'Chat on WhatsApp',
     emailSubject: 'Hi D.T.S Media — monthly retainer',
+    showServiceArea: false,
   },
 })
 
@@ -267,7 +268,7 @@ const faqs = [
       </div>
     </section>
 
-    <!-- 5. Scaling + FAQ-lite (E01-REQ-44). -->
+    <!-- 5. Scaling up or down (E01-REQ-44). -->
     <section class="w-full border-t border-outline" aria-labelledby="scaling-heading">
       <div
         class="mx-auto px-5 md:px-12 py-section-mobile md:py-section-desktop"
@@ -285,8 +286,22 @@ const faqs = [
           <p>One-off needs outside the plan (an extra flyer, a bonus reel) are billed at the individual service rates on <NuxtLink to="/services" class="text-accent hover:underline">/services</NuxtLink> and discounted ~10% because you're on a retainer.</p>
           <p><strong>3-month minimum term</strong> is a floor, not a lock &mdash; after month 3, continue month-to-month or renew in packs of three.</p>
         </div>
+      </div>
+    </section>
 
-        <h3 class="mt-16 font-display text-[22px] md:text-[32px] leading-[1.15] max-w-[700px]">Frequently asked, honestly.</h3>
+    <!-- 6. FAQ-lite — three questions (E01-REQ-44). -->
+    <section class="w-full border-t border-outline" aria-labelledby="faq-heading">
+      <div
+        class="mx-auto px-5 md:px-12 py-section-mobile md:py-section-desktop"
+        :style="{ maxWidth: 'var(--spacing-max-content)' }"
+      >
+        <p class="eyebrow mb-3">FAQ</p>
+        <h2
+          id="faq-heading"
+          class="font-display text-[32px] md:text-[52px] leading-[1.08] md:leading-[1.05] tracking-tight max-w-[720px]"
+        >
+          Frequently asked, honestly.
+        </h2>
         <dl class="mt-8 space-y-6 max-w-[900px]">
           <div v-for="faq in faqs" :key="faq.q" class="pb-6 border-b border-outline">
             <dt class="font-display text-[18px] md:text-[22px] leading-tight mb-3">{{ faq.q }}</dt>

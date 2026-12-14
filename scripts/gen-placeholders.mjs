@@ -1,8 +1,7 @@
 // scripts/gen-placeholders.mjs — generate v1 placeholder bitmap assets.
 //   /public/reels/hero-reel-poster.jpg  (1920 x 1080)
 //   /public/og/og-default.jpg           (1200 x 630)
-//   /public/favicon.ico                  (icon.svg → 48x48 PNG renamed .ico —
-//                                         valid, browsers accept PNG as ICO)
+//   /public/favicon.png                  (icon.svg → 48x48 PNG, linked as PNG)
 // Run from repo root: `node scripts/gen-placeholders.mjs`.
 // These are scaffold-time placeholders only. Sally replaces og-default.jpg
 // before the public-launch audit (OQ-3). Hero poster swaps with Cutover 2
@@ -72,7 +71,7 @@ async function makeOg() {
 }
 
 async function makeFavicon() {
-  // 48x48 PNG renamed as favicon.ico — modern browsers accept PNG in ICO slot.
+  // 48x48 PNG served as favicon.png (link rel="icon" type="image/png").
   const png = await sharp(iconSvg).resize(48, 48).png().toBuffer()
   return png
 }
@@ -90,8 +89,8 @@ async function main() {
   console.log('wrote public/og/og-default.jpg', og.length, 'bytes')
 
   const fav = await makeFavicon()
-  await sharp(fav).toFile(join(ROOT, 'public/favicon.ico'))
-  console.log('wrote public/favicon.ico', fav.length, 'bytes')
+  await sharp(fav).toFile(join(ROOT, 'public/favicon.png'))
+  console.log('wrote public/favicon.png', fav.length, 'bytes')
 }
 
 main().catch((e) => {

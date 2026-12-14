@@ -7,11 +7,6 @@ import type { NuxtError } from '#app'
 
 defineProps<{ error: NuxtError }>()
 
-const handleHome = () => {
-  // clearError + navigate back to Home.
-  clearError({ redirect: '/' })
-}
-
 useSeoMeta({
   title: "Not found | D.T.S Media",
   description: "The page moved or never existed. Back to the Home page, or book on WhatsApp.",
@@ -33,13 +28,13 @@ useSeoMeta({
           The page moved or never existed. Back to the Home page, or book on WhatsApp.
         </p>
         <div class="mt-10 flex flex-wrap gap-4 justify-center">
-          <button
-            type="button"
+          <NuxtLink
+            to="/"
             class="inline-flex items-center justify-center min-h-[48px] px-8 py-4 rounded-full border border-outline-strong text-ink-primary font-body text-[14px] font-semibold tracking-[0.02em] hover:bg-surface-raised transition-colors"
-            @click="handleHome"
+            @click="clearError"
           >
             Back to Home
-          </button>
+          </NuxtLink>
           <WhatsappCta
             label="Chat on WhatsApp"
             text="Hi D.T.S Media, I hit a missing page on your site."

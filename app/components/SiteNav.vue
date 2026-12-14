@@ -4,6 +4,7 @@
 <script setup lang="ts">
 const route = useRoute()
 const open = ref(false)
+const logoFailed = ref(false)
 
 const links = [
   { to: '/weddings', label: 'Weddings' },
@@ -46,6 +47,7 @@ watch(open, (v) => {
     >
       <NuxtLink to="/" class="flex items-center gap-3 shrink-0" aria-label="D.T.S Media — Home">
         <img
+          v-if="!logoFailed"
           src="/brand/logo.svg"
           alt="D.T.S Media"
           class="h-8 md:h-9 w-auto"
@@ -53,7 +55,15 @@ watch(open, (v) => {
           height="36"
           loading="eager"
           decoding="async"
+          @error="logoFailed = true"
         />
+        <span
+          v-else
+          aria-hidden="true"
+          class="font-display text-accent text-[18px] md:text-[20px] leading-none tracking-tight"
+        >
+          D.T.S
+        </span>
       </NuxtLink>
 
       <!-- Desktop links + CTA -->
@@ -113,6 +123,7 @@ watch(open, (v) => {
         <div class="flex items-center justify-between h-16 px-5 border-b border-outline">
           <NuxtLink to="/" class="flex items-center gap-3" aria-label="D.T.S Media — Home" @click="close">
             <img
+              v-if="!logoFailed"
               src="/brand/logo.svg"
               alt="D.T.S Media"
               class="h-8 w-auto"
@@ -120,7 +131,15 @@ watch(open, (v) => {
               height="32"
               loading="eager"
               decoding="async"
+              @error="logoFailed = true"
             />
+            <span
+              v-else
+              aria-hidden="true"
+              class="font-display text-accent text-[18px] leading-none tracking-tight"
+            >
+              D.T.S
+            </span>
           </NuxtLink>
           <button
             type="button"
