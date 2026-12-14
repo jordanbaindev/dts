@@ -1,0 +1,142 @@
+# Stories for epic-v1-launch, in build order. Each is an end-to-end visitor
+# journey sized for independent verification; platform baselines fold into S1
+# (first journey needing them); deployment folds into S5 (final journey).
+# next_id = 6
+
+[[entry]]
+id = 1
+type = "story"
+title = "Brand owner converts on Home + Packages, on the Nuxt 4 + Amplify foundation"
+description = "A brand owner lands on `/`, reads the three-door split, chooses the brand door, lands on `/packages`, picks a retainer tier, and starts a WhatsApp chat with the tier prefilled — all on a Nuxt 4 + Tailwind v4 + Amplify SSG foundation shared by every other page. Scaffold, tokens, global shell (nav / footer / sticky FAB / closing CTA band), `error.vue`, per-page SEO, security + cache headers, and Home's Instagram embed with fallback also land here."
+verify = "On the Amplify preview URL, a visitor on a mid-range Android profile over 4G lands on `/`, taps the brand-door card, lands on `/packages`, taps the Premium tier card, and lands in WhatsApp with the tier name prefilled; Lighthouse records first-page JS ≤ 150 kB and LCP ≤ 3.5 s on both pages; `amplify.yml` shows `framework: WEB`."
+covers = ["E01-REQ-01", "E01-REQ-02", "E01-REQ-03", "E01-REQ-04", "E01-REQ-05", "E01-REQ-06", "E01-REQ-07", "E01-REQ-08", "E01-REQ-09", "E01-REQ-10", "E01-REQ-11", "E01-REQ-12", "E01-REQ-13", "E01-REQ-14", "E01-REQ-15", "E01-REQ-16", "E01-REQ-17", "E01-REQ-18", "E01-REQ-39", "E01-REQ-40", "E01-REQ-41", "E01-REQ-42", "E01-REQ-43", "E01-REQ-44", "E01-REQ-49", "E01-REQ-50", "E01-REQ-52", "E01-REQ-53", "E01-REQ-54", "E01-REQ-55", "E01-REQ-56", "E01-REQ-57", "E01-REQ-58", "E01-REQ-59", "E01-REQ-60", "E01-REQ-61", "E01-REQ-62", "E01-REQ-64"]
+okrs = ["OKR-2", "OKR-3"]
+invariants = ["INV-1", "INV-2", "INV-3", "INV-4"]
+context = [
+  "_bmad-output/initiative-dts-website/initiative-dts-website.md",
+  "_bmad-output/initiative-dts-website/solution-design-dts-website/solution-design-dts-website.md",
+  "website/DESIGN.md",
+  "website/EXPERIENCE.md",
+  "docs/brand assets/logo.svg",
+  "docs/brand assets/logo_dark.svg",
+  "docs/brand assets/logo_text.svg",
+  "docs/brand assets/logo_text_dark.svg",
+  "docs/brand assets/icon.svg",
+  "docs/brand assets/icon_dark.svg",
+]
+references = [
+  "parent — _bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "rfc — _bmad-output/initiative-dts-website/solution-design-dts-website/solution-design-dts-website.md",
+  "design — website/DESIGN.md",
+  "design — website/EXPERIENCE.md#home",
+  "design — website/EXPERIENCE.md#packages-retainers",
+  "design — website/EXPERIENCE.md#global-components-nav-footer-sticky-cta",
+  "design — website/EXPERIENCE.md#states--empty-loading-error-offline",
+  "design — website/EXPERIENCE.md#accessibility--responsive-rules",
+]
+after = []
+hitl = true
+risk = "high"
+refine = true
+plan_checkpoint = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Couple locks a wedding date on WhatsApp"
+description = "A couple comparing vendors lands on `/weddings`, reads the reel-first hero and four package comparison, scans the inclusions, add-ons, how-it-works, deposit terms band, and FAQ-lite, picks a package, and starts a WhatsApp chat with the package name and the wedding-date placeholder prefilled."
+verify = "On the Amplify preview URL, a visitor on mobile scrolls `/weddings`, taps the Premium card, and lands in WhatsApp with `Hi D.T.S Media, I want to lock a wedding date for [date]. (Premium)` prefilled; LCP ≤ 3.5 s on 4G; `prefers-reduced-motion: reduce` disables the hero reel autoplay without breaking the page."
+covers = ["E01-REQ-19", "E01-REQ-20", "E01-REQ-21", "E01-REQ-22", "E01-REQ-23", "E01-REQ-24", "E01-REQ-25", "E01-REQ-26", "E01-REQ-51"]
+okrs = []
+invariants = ["INV-2", "INV-3", "INV-4", "INV-5"]
+context = [
+  "_bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "website/DESIGN.md",
+  "website/EXPERIENCE.md",
+]
+references = [
+  "parent — _bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "design — website/DESIGN.md",
+  "design — website/EXPERIENCE.md#weddings",
+  "design — website/EXPERIENCE.md#states--empty-loading-error-offline",
+]
+after = [1]
+hitl = true
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Artist scopes a music video on WhatsApp"
+description = "An artist lands on `/music-videos`, watches the reel-first hero (muted autoplay with hover-to-unmute audio toggle), reads the three production tiers, scans how-it-works and add-ons, picks a tier, and starts a WhatsApp chat with the tier name prefilled."
+verify = "On the Amplify preview URL, a visitor on mobile scrolls `/music-videos`, taps the Standard Professional card, and lands in WhatsApp with `Hi D.T.S Media, I want to scope a Standard Professional music video.` prefilled; unmuting the hero then blurring the tab pauses the reel."
+covers = ["E01-REQ-27", "E01-REQ-28", "E01-REQ-29", "E01-REQ-30", "E01-REQ-31", "E01-REQ-32", "E01-REQ-51"]
+okrs = []
+invariants = ["INV-2", "INV-3", "INV-4", "INV-5"]
+context = [
+  "_bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "website/DESIGN.md",
+  "website/EXPERIENCE.md",
+]
+references = [
+  "parent — _bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "design — website/DESIGN.md",
+  "design — website/EXPERIENCE.md#music-videos",
+  "design — website/EXPERIENCE.md#states--empty-loading-error-offline",
+]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "One-off buyer finds a rate on the light-panel Services menu"
+description = "A one-off buyer (portrait, product shoot, flyer, logo) lands on `/services`, reads the full menu on the light-panel chrome flip, finds a specific rate across Video & Reels, Photography & Events, and Graphic Design & Branding, scans global add-ons and the three-line disclosure, and reaches WhatsApp; the retainer teaser offers `/packages` as a next step."
+verify = "On the Amplify preview URL, `/services` renders on the light surface with the dark nav and dark retainer teaser + closing band, the three rate tables render in full from `EXPERIENCE.md`, and a WhatsApp CTA is reachable in ≤ 2 taps; `/services` LCP ≤ 3.5 s."
+covers = ["E01-REQ-33", "E01-REQ-34", "E01-REQ-35", "E01-REQ-36", "E01-REQ-37", "E01-REQ-38", "E01-REQ-52"]
+okrs = []
+invariants = ["INV-2", "INV-3", "INV-4"]
+context = [
+  "_bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "website/DESIGN.md",
+  "website/EXPERIENCE.md",
+]
+references = [
+  "parent — _bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "design — website/DESIGN.md",
+  "design — website/EXPERIENCE.md#services",
+]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Visitor reaches D.T.S by any channel; site goes live and clears launch-day audits"
+description = "A visitor lands on `/contact`, sees the four tappable channel cards (WhatsApp, Email, Phone, Instagram) with response-time strip and service-area line, and starts a conversation on their chosen channel. On the same day, `nuxt generate` → push ships v1 to the production `amplifyapp.com` URL and the launch-day audits (LCP via WebPageTest, WhatsApp reachability, first-page JS, push-to-live timing, 7-day window) all clear their Passable bands."
+verify = "On the production `amplifyapp.com` URL within 7 calendar days of 2026-12-14: `/contact` renders four channel cards and each opens the correct channel; a WebPageTest run on mid-range Android/4G records LCP ≤ 3.5 s on every page + 404; a manual audit confirms WhatsApp reachable in ≤ 2 taps on every page at mobile and desktop; the Amplify build log for the launch commit records push-to-live ≤ 10 min."
+covers = ["E01-REQ-45", "E01-REQ-46", "E01-REQ-47", "E01-REQ-48", "E01-REQ-51", "E01-REQ-52", "E01-REQ-63", "E01-REQ-65", "E01-REQ-66", "E01-REQ-67"]
+okrs = ["OKR-1", "OKR-3", "OKR-4", "OKR-5", "OKR-6"]
+invariants = ["INV-1", "INV-2", "INV-5"]
+context = [
+  "_bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "_bmad-output/initiative-dts-website/solution-design-dts-website/solution-design-dts-website.md",
+  "website/DESIGN.md",
+  "website/EXPERIENCE.md",
+]
+references = [
+  "parent — _bmad-output/initiative-dts-website/tickets/epic-v1-launch/epic-v1-launch.md",
+  "rfc — _bmad-output/initiative-dts-website/solution-design-dts-website/solution-design-dts-website.md",
+  "design — website/DESIGN.md",
+  "design — website/EXPERIENCE.md#contact",
+]
+after = [1, 2, 3, 4]
+hitl = true
+risk = "medium"
+refine = true
+done_checkpoint = true

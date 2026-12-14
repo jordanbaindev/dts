@@ -1,0 +1,47 @@
+# Build order for the D.T.S Media Website initiative.
+# Table order is build order. `id` is permanent, never reused.
+# All children are epics; v1 is the critical path, cutovers wait on it.
+# next_id = 6
+
+[[epic]]
+id = 1
+slug = "epic-v1-launch"
+title = "v1 brochure site on amplifyapp.com"
+description = "Six static pages, 404, global shell with sticky WhatsApp, Instagram embed with fallback, SEO/OG, and Amplify hosting with cache + security headers go live on an amplifyapp.com subdomain within 7 calendar days of RFC sign-off."
+covers = ["CAP-1"]
+okrs = ["OKR-1", "OKR-2", "OKR-3", "OKR-4", "OKR-5", "OKR-6"]
+
+[[epic]]
+id = 2
+slug = "epic-cutover-custom-domain"
+title = "Custom domain cutover with ACM TLS"
+description = "The chosen production domain points at Amplify with ACM TLS, HTTP→HTTPS enforced, and primary switched from amplifyapp.com without re-shipping v1."
+covers = ["CAP-2"]
+okrs = ["OKR-3"]
+after = [{ epic = 1, needs = "v1 live on amplifyapp.com so the cutover has something to re-point" }]
+
+[[epic]]
+id = 3
+slug = "epic-cutover-real-reels"
+title = "Real hero reels replace placeholders"
+description = "Final transcoded hero cuts (≤10 MB each, 720p with VP9/AV1 fallback) replace the placeholder reels on Home, Weddings, and Music Videos via a git push, keeping LCP inside OKR-1 Good."
+covers = ["CAP-3"]
+okrs = ["OKR-1"]
+after = [{ epic = 1, needs = "the HeroReel component wired on each page so the swap is a file replace" }]
+
+[[epic]]
+id = 4
+slug = "epic-cutover-founder-photo"
+title = "Real founder photo replaces placeholder"
+description = "The shot-and-edited Joshua + Tristan founder photo replaces the placeholder lockup via a git push, keeping brand tokens and layout unchanged."
+covers = ["CAP-4"]
+after = [{ epic = 1, needs = "the founder lockup slot in v1 so the swap is a file replace" }]
+
+[[epic]]
+id = 5
+slug = "epic-v11-analytics"
+title = "v1.1 analytics (conditional)"
+description = "A cookieless analytics provider is added if a measurement need surfaces (OQ-1 reopens), with a CSP update and a one-line script tag in app.vue; otherwise this epic stays dormant."
+covers = ["CAP-5"]
+okrs = ["OKR-1"]
+after = [{ epic = 1, needs = "the base CSP and app.vue head wiring the script attaches to" }]
