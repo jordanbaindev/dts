@@ -1,0 +1,181 @@
+/* Tokens below are the machine translation of /website/DESIGN.md frontmatter.
+   DESIGN.md remains the authoritative human-readable spec. If you change
+   tokens here, update DESIGN.md in the same commit.
+
+   INV-3 one source of truth: every color / font / size / spacing / rounding /
+   shadow used anywhere in the app resolves to a token in the @theme block
+   below. No hex literals in any .vue or .ts file. The one deliberate palette
+   break — WhatsApp green #25D366 — lives in WhatsappCta.vue and is called out
+   there; everything else routes through these tokens. */
+
+@import "tailwindcss";
+
+@theme {
+  /* --- Core brand (from docs/business info/01 - Brand Guide.jpeg) --- */
+  --color-black: #14161A;
+  --color-gold: #B8892B;
+  --color-off-white: #FAF9F5;
+
+  /* --- Semantic — dark surfaces (default chrome) --- */
+  --color-surface-base: #14161A;
+  --color-surface-raised: #1C1E22;
+  --color-surface-overlay: #242730;
+  --color-surface-inverse: #FAF9F5;
+
+  /* --- Semantic — ink --- */
+  --color-ink-primary: #FAF9F5;
+  --color-ink-secondary: #B8B4AB;
+  --color-ink-muted: #6E6A62;
+  --color-ink-inverse-primary: #14161A;
+  --color-ink-inverse-secondary: #4A4844;
+
+  /* --- Accent — gold is punctuation, not a UI primary --- */
+  --color-accent: #B8892B;
+  --color-accent-hover: #CFA041;
+  --color-accent-muted: #5E4717;
+
+  /* --- Divider & outline --- */
+  --color-outline: #2E323A;
+  --color-outline-strong: #3F434C;
+  --color-outline-inverse: #D7D3C9;
+
+  /* --- Highlight (used sparingly for badges) --- */
+  --color-highlight-bg: #B8892B;
+  --color-highlight-ink: #14161A;
+
+  /* --- WhatsApp — INV-4's one deliberate palette break ---
+     Lives here as a semantic token so the INV-3 "no hex in .vue/.ts" guard
+     can stay strict. Never override anywhere outside this file; never
+     palette-route through the brand accent (#B8892B) — recognition carries
+     conversion (DESIGN.md components.whatsapp-cta). */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #22c35d;
+
+  /* --- Typography families (self-hosted via @nuxtjs/google-fonts) --- */
+  --font-display: "Archivo Black", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* --- Typography scales ---
+     Named per DESIGN.md typography keys. Mobile variants surface via
+     responsive utilities (md:text-display-xl, etc.). */
+  --text-display-xl: 72px;
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.015em;
+  --text-display-xl-mobile: 44px;
+  --text-display-xl-mobile--line-height: 1.04;
+  --text-display-xl-mobile--letter-spacing: -0.01em;
+
+  --text-display-lg: 52px;
+  --text-display-lg--line-height: 1.05;
+  --text-display-lg--letter-spacing: -0.01em;
+  --text-display-lg-mobile: 36px;
+  --text-display-lg-mobile--line-height: 1.08;
+
+  --text-headline-md: 32px;
+  --text-headline-md--line-height: 1.15;
+  --text-headline-sm: 22px;
+  --text-headline-sm--line-height: 1.25;
+
+  --text-eyebrow: 13px;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.18em;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 1.55;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.55;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+
+  --text-label: 14px;
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.02em;
+
+  --text-price: 40px;
+  --text-price--line-height: 1.0;
+
+  --text-caption: 12px;
+  --text-caption--line-height: 1.4;
+  --text-caption--letter-spacing: 0.04em;
+
+  /* --- Spacing scale (4px base) --- */
+  --spacing: 4px;
+
+  /* Named layout tokens */
+  --spacing-gutter-mobile: 20px;
+  --spacing-gutter-tablet: 32px;
+  --spacing-gutter-desktop: 48px;
+  --spacing-section-mobile: 64px;
+  --spacing-section-desktop: 112px;
+  --spacing-max-content: 1240px;
+
+  /* --- Rounded --- */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* --- Elevation --- */
+  --shadow-card: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.25);
+  --shadow-overlay: 0 12px 48px rgba(0,0,0,0.5);
+}
+
+/* Base HTML surface + ink tokens. Everything else is utility-driven. */
+html, body {
+  background: var(--color-surface-base);
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+/* Display typography gets Archivo Black. Browsers must NOT synthesize italic
+   on Archivo Black (INV-4) — font-synthesis caps that off globally. */
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+  font-synthesis: none;
+}
+
+/* Section eyebrow utility — editorial move keeping each page reading like a
+   tear sheet. DESIGN.md calls for Inter 600 uppercase gold with 0.18em track. */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Focus ring — 2px outline-strong at 2px offset (EXPERIENCE.md baseline). */
+:focus-visible {
+  outline: 2px solid var(--color-outline-strong);
+  outline-offset: 2px;
+}
+
+/* Reduced-motion — INV-5 for S1 scope: disable hover lifts and scroll bounces
+   globally. Reel autoplay-disable is sibling-owned (S1.2 / S1.3) and the
+   Home hero in v1 is poster-only, so it's a no-op here. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Smooth-scroll when supported; useSmoothScroll composable handles the
+   feature-detection fallback (E01-REQ-09). */
+html {
+  scroll-behavior: smooth;
+}

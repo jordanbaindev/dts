@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 414 414">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: #fff;
+        stroke-width: 9px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+      }
+
+      .cls-2, .cls-3, .cls-4, .cls-5 {
+        stroke-width: 0px;
+      }
+
+      .cls-3 {
+        fill: #fff;
+      }
+
+      .cls-6 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-4 {
+        fill: #b07d22;
+      }
+
+      .cls-5 {
+        fill: #111;
+      }
+    </style>
+    <clipPath id="clippath">
+      <circle class="cls-2" cx="207" cy="207" r="147"/>
+    </clipPath>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <circle class="cls-5" cx="207" cy="207" r="207"/>
+      <circle class="cls-3" cx="207" cy="207" r="161"/>
+      <circle class="cls-4" cx="207" cy="207" r="147"/>
+      <g class="cls-6">
+        <g>
+          <line class="cls-1" x1="291" y1="207" x2="203.3" y2="55"/>
+          <line class="cls-1" x1="249" y1="134.3" x2="73.5" y2="134.3"/>
+          <line class="cls-1" x1="165" y1="134.3" x2="77.3" y2="286.2"/>
+          <line class="cls-1" x1="123" y1="207" x2="210.7" y2="359"/>
+          <line class="cls-1" x1="165" y1="279.7" x2="340.5" y2="279.7"/>
+          <line class="cls-1" x1="249" y1="279.7" x2="336.7" y2="127.8"/>
+        </g>
+      </g>
+      <polygon class="cls-3" points="291 207 249 134.3 165 134.3 123 207 165 279.7 249 279.7 291 207"/>
+      <polygon class="cls-5" points="151 158 249 209 151 264 151 158"/>
+    </g>
+  </g>
+</svg>

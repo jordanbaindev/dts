@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 406.56">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke-miterlimit: 10;
+        stroke-width: 12px;
+      }
+
+      .cls-1, .cls-2 {
+        fill: none;
+        stroke: #faf9f5;
+      }
+
+      .cls-2 {
+        stroke-width: 61px;
+      }
+
+      .cls-3 {
+        fill-rule: evenodd;
+      }
+
+      .cls-3, .cls-4 {
+        fill: #faf9f5;
+      }
+
+      .cls-3, .cls-4, .cls-5 {
+        stroke-width: 0px;
+      }
+
+      .cls-5 {
+        fill: #b8892b;
+      }
+    </style>
+  </defs>
+  <g id="Layer_1-2" data-name="Layer 1">
+    <g>
+      <path class="cls-3" d="m0,0h143c80.6,0,146,65.4,146,146s-65.4,146-146,146H0V0Zm66,63h75c46.7,0,84.5,37.8,84.5,84.5s-37.8,84.5-84.5,84.5h-75V63Z"/>
+      <rect class="cls-4" x="288" width="237" height="61"/>
+      <rect class="cls-4" x="369" width="71" height="292"/>
+      <polygon class="cls-4" points="612 0 803 0 742 61 612 61 612 0"/>
+      <path class="cls-2" d="m614,30.5h-1c-32,0-58,26-58,58s26,58,58,58h120c31.8,0,57.5,25.7,57.5,57.5s-25.7,57.5-57.5,57.5h-208"/>
+      <circle class="cls-5" cx="300" cy="268" r="20"/>
+      <circle class="cls-5" cx="484" cy="268" r="20"/>
+      <g>
+        <polyline class="cls-1" points="7 403 7 348 51 392 94 348 94 403"/>
+        <path class="cls-1" d="m282,345h-68v52h68m-68-26h59"/>
+        <path class="cls-1" d="m406,345h50c17.3,0,26,8.7,26,26s-8.7,26-26,26h-50v-52Z"/>
+        <line class="cls-1" x1="604.5" y1="339" x2="604.5" y2="403"/>
+        <polyline class="cls-1" points="717 403 762 342 807 403"/>
+        <line class="cls-1" x1="739" y1="384" x2="785" y2="384"/>
+      </g>
+    </g>
+  </g>
+</svg>

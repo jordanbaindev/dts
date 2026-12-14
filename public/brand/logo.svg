@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.9.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 1500 660" style="enable-background:new 0 0 1500 660;" xml:space="preserve">
+<style type="text/css">
+	.st0{fill:#111111;}
+	.st1{fill:#FFFFFF;}
+	.st2{fill:#B07D22;}
+	.st3{clip-path:url(#SVGID_00000050627286836876445350000010071829085509659787_);}
+	.st4{fill:none;stroke:#FFFFFF;stroke-width:9;}
+	.st5{fill-rule:evenodd;clip-rule:evenodd;fill:#111111;}
+	.st6{fill:none;stroke:#111111;stroke-width:61;}
+	.st7{fill:none;stroke:#111111;stroke-width:12;stroke-miterlimit:10;}
+</style>
+<circle class="st0" cx="318" cy="316" r="207"/>
+<circle class="st1" cx="318" cy="316" r="161"/>
+<circle class="st2" cx="318" cy="316" r="147"/>
+<g>
+	<defs>
+		<circle id="SVGID_1_" cx="318" cy="316" r="147"/>
+	</defs>
+	<clipPath id="SVGID_00000181791784913894370710000004306873196240444319_">
+		<use xlink:href="#SVGID_1_"  style="overflow:visible;"/>
+	</clipPath>
+	<g style="clip-path:url(#SVGID_00000181791784913894370710000004306873196240444319_);">
+		<line class="st4" x1="402" y1="316" x2="314.3" y2="164"/>
+		<line class="st4" x1="360" y1="243.3" x2="184.5" y2="243.3"/>
+		<line class="st4" x1="276" y1="243.3" x2="188.3" y2="395.2"/>
+		<line class="st4" x1="234" y1="316" x2="321.7" y2="468"/>
+		<line class="st4" x1="276" y1="388.7" x2="451.5" y2="388.7"/>
+		<line class="st4" x1="360" y1="388.7" x2="447.7" y2="236.8"/>
+	</g>
+</g>
+<polygon class="st1" points="402,316 360,243.3 276,243.3 234,316 276,388.7 360,388.7 "/>
+<polygon class="st0" points="262,267 360,318 262,373 "/>
+<path class="st5" d="M567,142h143c80.6,0,146,65.4,146,146s-65.4,146-146,146H567V142z M633,205h75c46.7,0,84.5,37.8,84.5,84.5
+	S754.7,374,708,374h-75V205z"/>
+<rect x="855" y="142" class="st0" width="237" height="61"/>
+<rect x="936" y="142" class="st0" width="71" height="292"/>
+<polygon class="st0" points="1179,142 1370,142 1309,203 1179,203 "/>
+<path class="st6" d="M1181,172.5h-1c-32,0-58,26-58,58s26,58,58,58h120c31.8,0,57.5,25.7,57.5,57.5s-25.7,57.5-57.5,57.5h-208"/>
+<circle class="st2" cx="867" cy="410" r="20"/>
+<circle class="st2" cx="1051" cy="410" r="20"/>
+<g>
+	<polyline class="st7" points="574,545 574,490 618,534 661,490 661,545 	"/>
+	<path class="st7" d="M849,487h-68v52h68 M781,513h59"/>
+	<path class="st7" d="M973,487h50c17.3,0,26,8.7,26,26s-8.7,26-26,26h-50V487z"/>
+	<line class="st7" x1="1171.5" y1="481" x2="1171.5" y2="545"/>
+	<polyline class="st7" points="1284,545 1329,484 1374,545 	"/>
+	<line class="st7" x1="1306" y1="526" x2="1352" y2="526"/>
+</g>
+</svg>
