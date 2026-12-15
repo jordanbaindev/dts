@@ -37,8 +37,14 @@ customHeaders:
         value: 'nosniff'
       - key: Referrer-Policy
         value: 'strict-origin-when-cross-origin'
+      # `script-src 'unsafe-inline'`: accepted risk, parallels `style-src`.
+      # Nuxt SSG emits inline <script> tags for the importmap and the
+      # `window.__NUXT__` runtime-config bootstrap; static hosting on Amplify
+      # cannot issue per-request nonces. Without this token, hydration is
+      # blocked and E01-REQ-03 / 09 / 10 / 16 all break at runtime. No user
+      # input / no form; XSS surface remains minimal.
       - key: Content-Security-Policy
-        value: "default-src 'self'; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net; media-src 'self'; script-src 'self' https://static.elfsight.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://*.elfsight.com https://*.elfsightcdn.com https://*.cdninstagram.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        value: "default-src 'self'; img-src 'self' data: https://*.cdninstagram.com https://*.fbcdn.net; media-src 'self'; script-src 'self' 'unsafe-inline' https://static.elfsight.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src 'self' https://*.elfsight.com https://*.elfsightcdn.com https://*.cdninstagram.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
   # Hashed Nuxt build assets are content-addressed → 1-year immutable cache
   # (E01-REQ-61).
   - pattern: '/_nuxt/**'

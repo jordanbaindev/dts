@@ -178,13 +178,13 @@ const faqs = [
             label="Chat about retainers on WhatsApp"
             text="Hi D.T.S Media, I want to chat about a monthly retainer."
           />
-          <button
-            type="button"
+          <a
+            href="#tiers"
             class="inline-flex items-center justify-center min-h-[48px] px-8 py-4 rounded-full border border-outline-strong text-ink-primary font-body text-[14px] font-semibold tracking-[0.02em] hover:bg-surface-raised transition-colors"
-            @click="smoothScroll('#tiers')"
+            @click.prevent="smoothScroll('#tiers')"
           >
             Compare tiers &darr;
-          </button>
+          </a>
         </div>
       </div>
     </section>

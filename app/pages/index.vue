@@ -81,13 +81,13 @@ const doors = [
                 label="Chat on WhatsApp"
                 text="Hi D.T.S Media — I'd like to chat about a shoot."
               />
-              <button
-                type="button"
+              <a
+                href="#latest-work"
                 class="inline-flex items-center justify-center min-h-[48px] px-8 py-4 rounded-full border border-outline-strong text-ink-primary font-body text-[14px] font-semibold tracking-[0.02em] hover:bg-surface-raised transition-colors"
-                @click="smoothScroll('#latest-work')"
+                @click.prevent="smoothScroll('#latest-work')"
               >
                 See our work
-              </button>
+              </a>
             </div>
           </div>
           <div class="pb-6 md:pb-10 flex justify-center">
