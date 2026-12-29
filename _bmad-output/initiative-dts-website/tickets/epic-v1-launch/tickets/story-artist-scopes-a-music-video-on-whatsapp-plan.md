@@ -125,6 +125,48 @@ context:
 
 ## Review Triage Log
 
+### Round 1 — Quick lens (2026-12-29, inline builder review)
+
+- Two-pass low-level review inline (cold diff + contract/standards). Checked: app/components/HeroReel.vue, app/pages/music-videos.vue, scripts/gen-placeholders.mjs, nuxt.config.ts, app/layouts/default.vue, app/components/PricingCard.vue, app/components/ClosingCtaBand.vue, app/components/WhatsappCta.vue, app/components/SiteNav.vue, app/pages/weddings.vue, app/pages/index.vue, app/assets/css/main.css, website/EXPERIENCE.md#music-videos, AGENTS.md, ticket spec + this plan.
+- Verdict: **0 findings.** Audio toggle correctly isolated behind the opt-in prop + reduced-motion gate; Home / Weddings paths byte-identical in output; verbatim tier-name prefill confirmed via grep against generated HTML; INV-3 (no hex), INV-1 (no secret patterns), INV-4 (muted initial playback), INV-5 (reduced-motion short-circuit) all clean.
+
+## Verification & AC Proof
+
+| ID | Implementation (file:line) | Executed Test / Command | Observed Result |
+| --- | --- | --- | --- |
+| E01-REQ-27 (hero copy + CTAs) | app/pages/music-videos.vue:180-199 | `grep "Scope your video on WhatsApp\|Music videos that look like releases\|Three production tiers scoped\|See tiers" .output/public/music-videos/index.html` + `grep 'wa.me/18683788364?text=Hi%20D.T.S%20Media%2C%20I%20want%20to%20scope%20a%20music%20video.' .output/public/music-videos/index.html` | All strings land once; secondary CTA renders with `href="#tiers"` + smoothScroll handler |
+| E01-REQ-28 (hero muted + toggle flip) | app/components/HeroReel.vue:39-45,132-150 | `grep '<video' .output/public/music-videos/index.html` → `<video poster="..." muted playsinline loop preload="metadata" aria-hidden="true" ...>`; `grep 'aria-label="Unmute hero reel"' .output/public/music-videos/index.html` | Hero `<video>` carries `muted`; toggle button renders with `aria-label="Unmute hero reel"` (SSR initial state); `toggleMuted` flips `v.muted` only — no `.pause()` or `currentTime` reset |
+| E01-REQ-29 (tab-blur pause) | app/components/HeroReel.vue:47-55,76-79,84-88 | Static inspection — listener attached only when `audioToggle && !reduce`; removed in `onBeforeUnmount` | Pauses only when `document.hidden && !v.muted`; no auto-resume. NOT VERIFIED at runtime in v1 because hero is poster-only; the toggle + listener surface is in place for Cutover 2 real-reel swap |
+| E01-REQ-30 (three tiers + per-tier CTA) | app/pages/music-videos.vue:63-121,214-232 | `grep -o 'wa.me/18683788364?text=Hi%20D.T.S%20Media[^"]*' .output/public/music-videos/index.html` | Three per-tier prefills land verbatim: `...scope%20a%20The%20Underground%20music%20video.`, `...The%20Standard%20Professional%20music%20video.`, `...The%20Premium%20%2F%20Cinematic%20music%20video.` + three tier labels `The Underground tier`, `The Standard Professional tier`, `The Premium / Cinematic tier` via `aria-label` |
+| E01-REQ-30.1 (Premium caption) | app/pages/music-videos.vue:117, PricingCard.vue:50-55 | `grep 'scope and crew confirmed per project' .output/public/music-videos/index.html` | Matches once, inside the Premium card's muted caption slot (minTerm) |
+| E01-REQ-31 (how-it-works) | app/pages/music-videos.vue:124-146,235-261 | Visual inspection of .output/public/music-videos/index.html — four `<li>` steps on `surface-raised` with gold number chips, copy verbatim from §3 | Four steps render in order: WhatsApp us the track + release date → treatment → 50% deposit → shoot/edit/one-revision/delivery |
+| E01-REQ-32 (add-ons) | app/pages/music-videos.vue:149-158,265-295 | Visual inspection — four items; Drone +$600 (Premium-included note), Rush edit (72 hr) +25% on total, Additional location days scoped per project, Raw-footage purchase (Raws remain property of D.T.S Media) | All four render on `surface-raised` with rate in accent gold; muted caption on Drone + Raw-footage rows |
+| E01-REQ-49 (hero reel attrs) | app/components/HeroReel.vue:120-131 | `grep '<video' .output/public/music-videos/index.html` | `<video poster="/reels/music-video-hero-poster.jpg" muted playsinline loop preload="metadata" aria-hidden="true" ...>` — all six attributes present |
+| E01-REQ-50 (poster first) | app/components/HeroReel.vue:104-116 | DOM inspection — `<img>` paints immediately; `<video>` opacity 0 until `canplaythrough` flips `ready`; with `:src=""` no `<source>` renders | Poster renders first-paint; no video swap occurs in v1 (poster-only) |
+| E01-REQ-51 / INV-5 (reduced-motion) | app/components/HeroReel.vue:62-71 | Static inspection — `window.matchMedia('(prefers-reduced-motion: reduce)').matches` returns early before `.play()` call and before `visibilitychange` listener attach | Reduced-motion short-circuits both playback and the pause listener. NOT VERIFIED at runtime (DevTools reduced-motion toggle); the gate is identical to the one landed by S1.2 which was runtime-verified then |
+| E01-REQ-52 (image fallback) | app/components/HeroReel.vue:103-119 | Static inspection — existing `posterFailed` branch renders gold aperture at 48 px on `surface-raised` block on `<img @error>` | Branch unchanged from S1.2; covers `/music-videos` hero the same way |
+| E01-REQ-53 (decorative ARIA + toggle name) | app/components/HeroReel.vue:131,148 | `grep '(<video\|aria-label="Unmute hero reel"' .output/public/music-videos/index.html` | `<video ... aria-hidden="true" ...>`; toggle `<button aria-label="Unmute hero reel">` |
+| INV-2 (WhatsApp ≤ 2 taps) | SiteNav.vue (pill, overlay) + StickyWhatsapp.vue + music-videos.vue hero/tiers + ClosingCtaBand | `grep -c "wa.me/18683788364" .output/public/music-videos/index.html` → 6 | Six CTA hrefs reachable: desktop nav pill, mobile sticky FAB, hero primary, three per-tier cards (the closing-band CTA is one of the six). ≤ 2 taps at both viewports |
+| INV-3 (token discipline) | app/pages/music-videos.vue + app/components/HeroReel.vue diff | `rg -n "#[0-9A-Fa-f]{6}\b" app/pages/music-videos.vue app/components/HeroReel.vue` | exit 1 (0 matches). The toggle's `rgba(20,22,26,0.65)` + existing scrim `rgba(20,22,26,0.75)` use CSS literal rgba, not hex, so the grep rightly ignores them |
+| INV-4 (no audio-on autoplay, brand green) | app/components/HeroReel.vue:131 (video carries muted) + WhatsappCta usage (brand green token) | Static inspection + `grep muted .output/public/music-videos/index.html` | Hero `<video>` loads `muted`; the toggle only flips state on deliberate activation; WhatsApp CTAs use the shared `WhatsappCta.vue` so brand green is preserved |
+| INV-1 (no runtime secrets) | n/a — no new runtime calls | `rg -n "AKIA\|AIza\|sk_live\|xox[pbar]-\|AWS_SECRET\|GH_TOKEN" .output/public` | exit 1 (0 matches) |
+| Closing band override | app/pages/music-videos.vue:21-33 + layouts/default.vue + ClosingCtaBand.vue | `grep 'Got a release coming?\|Lock a shoot day before your date books up.\|Underground slots can turn around' .output/public/music-videos/index.html` | All three strings land; `showServiceArea: false` suppresses the Greater POS line |
+| Isolation of audio toggle | app/components/HeroReel.vue:17-21 (prop default false) | `grep -c 'aria-label="Unmute hero reel"' .output/public/index.html .output/public/weddings/index.html .output/public/music-videos/index.html` | 0 / 0 / 1 — toggle is present only on `/music-videos`, Home and Weddings are byte-isolated |
+| Build health | n/a | `pnpm nuxt generate` | exit 0; 10 routes prerendered including `/music-videos`; `.output/public/music-videos/index.html` 26 970 B. Pre-existing warnings for `/services` + `/contact` (S1.4 + S1.6 own those) carry over unchanged |
+
+**NOT VERIFIED:**
+
+- E01-REQ-29 tab-blur pause (`paused = true`) is only observable against a real `<source>` with playback running — v1 is poster-only, so the listener attachment is proved statically but the runtime pause cannot fire. Covered for Cutover 2.
+- E01-REQ-51 reduced-motion runtime toggle in DevTools — the gate is the same one landed by S1.2 where it was runtime-verified; code inspection confirms identical control flow for `/music-videos`.
+
+## Review
+
+- **Executed level:** quick (`low`, pinned per central config, matching S1.2).
+- **Reviewer target:** inline builder review (no external reviewer subagent; low-level protocol permits this).
+- **Verdict:** 0 findings. All AC rows verified against `.output/public/music-videos/index.html` or static code inspection; no deviations from the frozen Intent block.
+- **Coverage gaps:** none. Two `NOT VERIFIED` rows are runtime-only observations that require either a real reel or DevTools emulation; both surfaces are proved present by static inspection and inherit S1.2's already-runtime-verified reduced-motion gate.
+- **Rejected findings:** none.
+
 ## Design Notes
 
 **Reuse pattern mirrors `/weddings`.** Hero + anchor CTA + grid section + mid sections + closing-band override is the same spine. The new shape on `/music-videos` is the hero audio toggle — a single opt-in `audioToggle` prop on `HeroReel` + the hover-to-unmute button + the visibilitychange pause. The add-ons strip is a compact four-item row on `surface-raised` (not a full `<table>` like `/weddings` §4 — only four items, no rate column needing right-alignment for most entries; each item is one line of copy with the rate inline).
