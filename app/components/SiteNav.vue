@@ -97,7 +97,7 @@ watch(open, (v) => {
         class="md:hidden inline-flex items-center justify-center w-11 h-11 -mr-2 text-ink-primary"
         :aria-expanded="open"
         aria-controls="mobile-nav"
-        aria-label="Open navigation"
+        :aria-label="open ? 'Close navigation' : 'Open navigation'"
         @click="toggle"
       >
         <svg v-if="!open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
@@ -119,6 +119,7 @@ watch(open, (v) => {
         aria-label="Site navigation"
         class="fixed inset-0 z-50 flex flex-col"
         style="background: var(--color-surface-overlay)"
+        @click.self="close"
       >
         <div class="flex items-center justify-between h-16 px-5 border-b border-outline">
           <NuxtLink to="/" class="flex items-center gap-3" aria-label="D.T.S Media — Home" @click="close">
@@ -153,7 +154,10 @@ watch(open, (v) => {
           </button>
         </div>
 
-        <ul class="flex-1 flex flex-col gap-2 px-5 py-8">
+        <!-- Taps on empty gutter between/around links close the overlay — the
+             "backdrop" closure path in E01-REQ-03's ESC / backdrop / X trio
+             for a full-screen overlay. -->
+        <ul class="flex-1 flex flex-col gap-2 px-5 py-8" @click.self="close">
           <li v-for="link in links" :key="link.to">
             <NuxtLink
               :to="link.to"

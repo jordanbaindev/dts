@@ -3,6 +3,7 @@
      page links, email, phone, Instagram, service-area line, © year. -->
 <script setup lang="ts">
 const year = new Date().getFullYear()
+const wordmarkFailed = ref(false)
 </script>
 
 <template>
@@ -12,23 +13,29 @@ const year = new Date().getFullYear()
       :style="{ maxWidth: 'var(--spacing-max-content)' }"
     >
       <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 md:gap-12">
-        <!-- Column 1 — wordmark + tagline. Wordmark routes through
-             ImageWithFallback so a missing logo_text.svg paints the gold
-             aperture at 48 px on a surface-raised block (E01-REQ-52) while
-             the tagline below stays visible. -->
+        <!-- Column 1 — wordmark + tagline. Chrome element: on `onerror` fall
+             back to a text display of the brand name (same pattern SiteNav
+             uses for its chrome logos — row #22 in the triage log), rather
+             than an aperture tile which only makes sense for content <img>. -->
         <div>
           <div class="mb-5 max-w-[200px]">
-            <ImageWithFallback
+            <img
+              v-if="!wordmarkFailed"
               src="/brand/logo_text.svg"
               alt="D.T.S Media"
-              :width="160"
-              :height="40"
+              class="h-10 w-auto"
+              width="160"
+              height="40"
               loading="lazy"
-              ratio="4 / 1"
-              rounded="0"
-              fit="contain"
-              img-class="h-10 w-auto"
+              decoding="async"
+              @error="wordmarkFailed = true"
             />
+            <span
+              v-else
+              class="font-display text-accent text-[24px] leading-none tracking-tight"
+            >
+              D.T.S Media
+            </span>
           </div>
           <p class="text-ink-secondary text-[16px] leading-[1.55]">
             Creative content. Real impact.

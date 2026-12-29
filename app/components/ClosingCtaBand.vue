@@ -25,9 +25,9 @@ withDefaults(defineProps<ClosingBandProps>(), {
 </script>
 
 <template>
-  <section class="border-t border-outline bg-surface-base">
+  <section class="border-y border-accent bg-surface-base">
     <div
-      class="mx-auto px-5 md:px-12 py-16 md:py-24 text-center"
+      class="mx-auto px-5 md:px-12 py-section-mobile md:py-section-desktop text-center"
       :style="{ maxWidth: 'var(--spacing-max-content)' }"
     >
       <p class="eyebrow mb-4">{{ eyebrow }}</p>

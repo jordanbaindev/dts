@@ -93,16 +93,22 @@ onBeforeUnmount(() => {
       <div ref="container" class="mt-10">
         <!-- Static fallback — always present in SSR output. Each tile routes
              through ImageWithFallback so a missing icon.svg still paints the
-             48 px aperture on the same surface-raised block (E01-REQ-52). -->
+             48 px aperture on the same surface-raised block (E01-REQ-52).
+             Grid holds a 2-row shape at every breakpoint (6 tiles → 3×2 on
+             sm+, 2×3 on mobile), matching EXPERIENCE.md Home §6 intent even
+             though the live-mode "2×4 on desktop" count (8) does not apply
+             to the 6-tile fallback. `aria-hidden` lives on the <ul>: the
+             grid is decorative, and hiding each <li> individually while
+             leaving the <ul> in the tree causes "list, 0 items" AT noise. -->
         <ul
           v-show="!hydrated"
-          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-6 gap-3 md:gap-4"
+          class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 gap-3 md:gap-4"
+          aria-hidden="true"
         >
           <li
             v-for="i in fallbackTiles"
             :key="i"
             class="aspect-square rounded-[8px] border border-outline"
-            aria-hidden="true"
           >
             <ImageWithFallback
               src="/brand/icon.svg"
