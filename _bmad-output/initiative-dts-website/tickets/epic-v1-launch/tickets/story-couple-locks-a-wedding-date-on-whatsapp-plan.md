@@ -123,6 +123,10 @@ context:
 - **`app/pages/weddings.vue` line 304 — inclusions eyebrow drops "wedding"** — Verdict: `low` → **patch**. EXPERIENCE.md §3 title is "What's included in every wedding booking"; the eyebrow renders "What's included in every booking". E01-REQ-22 pins only the five checklist items verbatim, not the eyebrow, but the drift is a direct one-word correction toward the source-of-truth copy.
 - **`app/pages/weddings.vue` lines 212, 243 — curly `'` (U+2019) in terms + FAQ vs ASCII `'` in EXPERIENCE.md §6 / §7** — Verdict: `low` → **patch**. AC E01-REQ-25 says the five clauses render "verbatim" from §6; EXPERIENCE.md uses ASCII `'`. Trivial 2-char correction to keep the clauses byte-for-byte verbatim.
 
+### Round 2 — Quick lens (2026-12-29)
+
+- **`app/pages/weddings.vue` line 152 — add-on rate `+$450 (or 25%)` drops "rush fee on total"** — Verdict: `false` (carried). carried: Same location and same claim as Round 1's row; code still reads `+$450 (or 25%)` which matches the frozen plan AC E01-REQ-23 verbatim. The drift is between the frozen AC and EXPERIENCE.md §4, not between code and plan. No new defect or deviation in code; skip verification and reject per step-04 carried-row rule.
+
 ## Design Notes
 
 **Reuse pattern mirrors `/packages`.** Hero + anchor CTA + grid section + mid sections + FAQ-lite + closing-band override is the same spine `/packages` already ships. The three new shapes on `/weddings` are: an HTML `<table>` for add-ons (first table on the dark surface — rows on `surface-raised` with `border-outline` hairlines, caption left-aligned), the deposit-and-dates band (one tight `surface-raised` block with `border-outline-strong`, `space-y-4` between the five clauses), and the four-column package grid at `lg:grid-cols-4` which `/packages` already uses. The package bullets list carries hours, crew, and deliverables lines as plain strings — no new per-deliverable schema.
