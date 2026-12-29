@@ -29,6 +29,14 @@ const posterFailed = ref(false)
 onMounted(() => {
   if (!videoRef.value) return
   const v = videoRef.value
+  // E01-REQ-51 / INV-5: honor prefers-reduced-motion by skipping autoplay
+  // entirely. Internal gate — no prop change, so every page that uses
+  // HeroReel inherits the behavior (Cutover 2 reel swap stays covered).
+  const reduce =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (reduce) return
   const onReady = () => {
     ready.value = true
     // Explicit play() helps iOS Safari once the element is really ready. It is

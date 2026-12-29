@@ -1,10 +1,11 @@
 // scripts/gen-placeholders.mjs — generate v1 placeholder bitmap assets.
-//   /public/reels/hero-reel-poster.jpg  (1920 x 1080)
-//   /public/og/og-default.jpg           (1200 x 630)
-//   /public/favicon.png                  (icon.svg → 48x48 PNG, linked as PNG)
+//   /public/reels/hero-reel-poster.jpg           (1920 x 1080)
+//   /public/reels/weddings-hero-poster.jpg       (1920 x 1080)
+//   /public/og/og-default.jpg                    (1200 x 630)
+//   /public/favicon.png                          (icon.svg → 48x48 PNG, linked as PNG)
 // Run from repo root: `node scripts/gen-placeholders.mjs`.
 // These are scaffold-time placeholders only. Sally replaces og-default.jpg
-// before the public-launch audit (OQ-3). Hero poster swaps with Cutover 2
+// before the public-launch audit (OQ-3). Hero posters swap with Cutover 2
 // (real reel delivery).
 
 import { readFileSync, mkdirSync } from 'node:fs'
@@ -30,6 +31,34 @@ async function makePoster() {
         <radialGradient id="g" cx="60%" cy="35%" r="70%">
           <stop offset="0%" stop-color="${ACCENT_MUTED}" stop-opacity="0.45"/>
           <stop offset="60%" stop-color="${SURFACE_BASE}" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="${SURFACE_BASE}" stop-opacity="1"/>
+        </radialGradient>
+      </defs>
+      <rect width="${w}" height="${h}" fill="${SURFACE_BASE}"/>
+      <rect width="${w}" height="${h}" fill="url(#g)"/>
+    </svg>`,
+  )
+  const iconBuf = await sharp(iconSvg).resize(540, 540).png().toBuffer()
+  const out = await sharp(bg)
+    .composite([{ input: iconBuf, left: Math.floor((w - 540) / 2), top: Math.floor((h - 540) / 2 - 40) }])
+    .jpeg({ quality: 82, chromaSubsampling: '4:2:0', mozjpeg: true })
+    .toBuffer()
+  return out
+}
+
+async function makeWeddingsPoster() {
+  const w = 1920
+  const h = 1080
+  // Warmer gold-tinted vignette so the Weddings hero reads as "wedding"
+  // rather than the cooler Home gradient. The accent-at-center → accent-muted
+  // ring → surface fade keeps the aperture mark legible against a softer glow.
+  const bg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+      <defs>
+        <radialGradient id="g" cx="50%" cy="42%" r="78%">
+          <stop offset="0%" stop-color="${ACCENT}" stop-opacity="0.35"/>
+          <stop offset="35%" stop-color="${ACCENT_MUTED}" stop-opacity="0.55"/>
+          <stop offset="75%" stop-color="${SURFACE_BASE}" stop-opacity="0.95"/>
           <stop offset="100%" stop-color="${SURFACE_BASE}" stop-opacity="1"/>
         </radialGradient>
       </defs>
@@ -83,6 +112,10 @@ async function main() {
   const poster = await makePoster()
   await sharp(poster).toFile(join(ROOT, 'public/reels/hero-reel-poster.jpg'))
   console.log('wrote public/reels/hero-reel-poster.jpg', poster.length, 'bytes')
+
+  const weddingsPoster = await makeWeddingsPoster()
+  await sharp(weddingsPoster).toFile(join(ROOT, 'public/reels/weddings-hero-poster.jpg'))
+  console.log('wrote public/reels/weddings-hero-poster.jpg', weddingsPoster.length, 'bytes')
 
   const og = await makeOg()
   await sharp(og).toFile(join(ROOT, 'public/og/og-default.jpg'))
