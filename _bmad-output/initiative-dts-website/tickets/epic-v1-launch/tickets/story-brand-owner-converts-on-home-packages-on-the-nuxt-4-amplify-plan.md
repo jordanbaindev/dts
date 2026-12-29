@@ -3,7 +3,7 @@ title: 'S1.1 — Brand owner converts on Home + Packages, on the Nuxt 4 + Amplif
 type: feature
 ticket: '1'
 created: '2026-12-14'
-status: built
+status: done
 baseline_revision: 'e01fe628a936d3ab016c9405cc51a4bf41d08ab3'
 route: full
 route_source: auto
