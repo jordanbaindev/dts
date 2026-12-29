@@ -3,7 +3,7 @@ title: 'S1.2 — Couple locks a wedding date on WhatsApp'
 type: feature
 ticket: '2'
 created: '2026-12-29'
-status: built
+status: done
 baseline_revision: 'c46e88a20623b785bb8c41254bf550cc83a252c7'
 route: full
 route_source: auto
