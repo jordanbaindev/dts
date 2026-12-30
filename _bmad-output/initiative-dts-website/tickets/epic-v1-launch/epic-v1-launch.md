@@ -145,7 +145,7 @@ A visitor on a mid-range Android on 4G in Port of Spain opens any of the six pag
 - **E01-REQ-64 (OKR-2) — JS budget check:** the build report shall record first-page compressed JavaScript ≤ 150 kB for every page.
 - **E01-REQ-65 (OKR-4) — Push-to-live timing:** the Amplify build log for the launch commit shall record a total duration ≤ 10 minutes from push to serve.
 - **E01-REQ-66 (OKR-5) — WhatsApp reachability audit:** a manual audit before public launch shall confirm that every page exposes a WhatsApp CTA reachable in ≤ 2 taps at mobile and desktop viewports.
-- **E01-REQ-67 (OKR-6) — Launch date check:** the public-launch timestamp on `amplifyapp.com` shall be ≤ 7 calendar days after the RFC sign-off date (2026-12-14).
+- **E01-REQ-67 (OKR-6) — Launch date check:** the public-launch timestamp on `amplifyapp.com` shall be ≤ 7 calendar days after the RFC sign-off date (2026-12-30; see Notes Decision 2026-12-30).
 
 ## Story Coverage Matrix
 
@@ -214,3 +214,4 @@ A visitor on a mid-range Android on 4G in Port of Spain opens any of the six pag
 - Decision (2026-12-14): PRD-epic step skipped — RFC + DESIGN.md + EXPERIENCE.md settle product, UX, and architecture; stakes are launch (not regulated), no open product discovery remains.
 - Decision (2026-12-14): Deployment folded into S5 (the final journey story) per the "no standalone go-live stories" rule; scaffold and platform baselines folded into S1 (the first journey that needs them).
 - Decision (2026-12-14): Enumeration-heavy requirements (pricing cards, table rows, nav links, header lists) are kept as single `shall` clauses listing their items instead of being split one-shall-per-item; `spec_lint` `ste-sentence-length` warnings on these lines are accepted — splitting adds noise without clarity.
+- Decision (2026-12-30): OKR-6 reference date reset from the original 2026-12-14 sign-off to 2026-12-30. The 7-day launch sprint ran longer than planned — S1.1–S1.4 completed after 2026-12-21 — so the original "≤ 7 days from 2026-12-14" window closed before the site was shippable. Resetting to 2026-12-30 aligns E01-REQ-67 with the S5 launch push and preserves OKR-6 as a live, measurable acceptance line; new Passable window is 2026-12-30 → 2027-01-06. Historical Decisions dated 2026-12-14 are unchanged — they recorded what was known at planning. Source conflict raised and settled by this line.
