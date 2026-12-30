@@ -2,37 +2,37 @@
      Desktop: logo (links to /) · 5 route links · "Book on WhatsApp" pill.
      Mobile: logo · hamburger that opens an aria-modal full-screen overlay. -->
 <script setup lang="ts">
-const route = useRoute()
-const open = ref(false)
-const logoFailed = ref(false)
+const route = useRoute();
+const open = ref(false);
+const logoFailed = ref(false);
 
 const links = [
-  { to: '/weddings', label: 'Weddings' },
-  { to: '/music-videos', label: 'Music Videos' },
-  { to: '/services', label: 'Services' },
-  { to: '/packages', label: 'Packages' },
-  { to: '/contact', label: 'Contact' },
-]
+  { to: "/weddings", label: "Weddings" },
+  { to: "/music-videos", label: "Music Videos" },
+  { to: "/services", label: "Services" },
+  { to: "/packages", label: "Packages" },
+  { to: "/contact", label: "Contact" },
+];
 
-const isActive = (to: string) => route.path === to
+const isActive = (to: string) => route.path === to;
 
-const close = () => (open.value = false)
-const toggle = () => (open.value = !open.value)
+const close = () => (open.value = false);
+const toggle = () => (open.value = !open.value);
 
 // Close on route change + ESC (basic a11y for the overlay).
-watch(() => route.path, close)
+watch(() => route.path, close);
 const onKey = (e: KeyboardEvent) => {
-  if (e.key === 'Escape') close()
-}
-onMounted(() => window.addEventListener('keydown', onKey))
-onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
+  if (e.key === "Escape") close();
+};
+onMounted(() => window.addEventListener("keydown", onKey));
+onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 
 // Lock body scroll when the overlay is open so the page beneath doesn't
 // scroll on iOS.
 watch(open, (v) => {
-  if (typeof document === 'undefined') return
-  document.documentElement.style.overflow = v ? 'hidden' : ''
-})
+  if (typeof document === "undefined") return;
+  document.documentElement.style.overflow = v ? "hidden" : "";
+});
 </script>
 
 <template>
@@ -45,10 +45,14 @@ watch(open, (v) => {
       :style="{ maxWidth: 'var(--spacing-max-content)' }"
       aria-label="Primary"
     >
-      <NuxtLink to="/" class="flex items-center gap-3 shrink-0" aria-label="D.T.S Media — Home">
+      <NuxtLink
+        to="/"
+        class="flex items-center gap-3 shrink-0"
+        aria-label="D.T.S Media — Home"
+      >
         <img
           v-if="!logoFailed"
-          src="/brand/logo.svg"
+          src="/brand/logo_dark.svg"
           alt="D.T.S Media"
           class="h-8 md:h-9 w-auto"
           width="80"
@@ -100,11 +104,33 @@ watch(open, (v) => {
         :aria-label="open ? 'Close navigation' : 'Open navigation'"
         @click="toggle"
       >
-        <svg v-if="!open" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <svg
+          v-if="!open"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            d="M3 6h18M3 12h18M3 18h18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
         </svg>
-        <svg v-else width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        <svg
+          v-else
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            d="M6 6l12 12M18 6L6 18"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
         </svg>
       </button>
     </nav>
@@ -121,8 +147,15 @@ watch(open, (v) => {
         style="background: var(--color-surface-overlay)"
         @click.self="close"
       >
-        <div class="flex items-center justify-between h-16 px-5 border-b border-outline">
-          <NuxtLink to="/" class="flex items-center gap-3" aria-label="D.T.S Media — Home" @click="close">
+        <div
+          class="flex items-center justify-between h-16 px-5 border-b border-outline"
+        >
+          <NuxtLink
+            to="/"
+            class="flex items-center gap-3"
+            aria-label="D.T.S Media — Home"
+            @click="close"
+          >
             <img
               v-if="!logoFailed"
               src="/brand/logo.svg"
@@ -149,7 +182,12 @@ watch(open, (v) => {
             @click="close"
           >
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
             </svg>
           </button>
         </div>
