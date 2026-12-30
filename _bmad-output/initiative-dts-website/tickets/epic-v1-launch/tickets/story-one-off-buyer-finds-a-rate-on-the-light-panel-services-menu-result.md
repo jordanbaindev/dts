@@ -3,7 +3,7 @@ title: "S1.4 — One-off buyer finds a rate on the light-panel Services menu"
 type: feature
 ticket: '4'
 created: '2026-12-29'
-status: built
+status: done
 baseline_revision: 'f2edc80470514c796ee5b941a00ce6f5bb452599'
 route: full
 route_source: auto

@@ -3,7 +3,7 @@ title: 'S1.3 — Artist scopes a music video on WhatsApp'
 type: feature
 ticket: '3'
 created: '2026-12-29'
-status: built
+status: done
 baseline_revision: '4d7e776c7df88e4386a8363dde378a5bec4e2b61'
 route: full
 route_source: auto
