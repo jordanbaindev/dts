@@ -21,7 +21,7 @@ const wordmarkFailed = ref(false)
           <div class="mb-5 max-w-[200px]">
             <img
               v-if="!wordmarkFailed"
-              src="/brand/logo_text.svg"
+              src="/brand/logo_text_dark.svg"
               alt="D.T.S Media"
               class="h-10 w-auto"
               width="160"
